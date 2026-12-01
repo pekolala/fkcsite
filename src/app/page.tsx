@@ -51,23 +51,31 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'フジタ家庭教師センター',
+    description: '三条・燕・加茂エリア専門のプロ家庭教師。小学生から高校生、既卒、不登校まで対応。志望校合格と成績アップを全力サポート。',
     image: 'https://www.fujita-kc.com/ogp.webp',
+    logo: 'https://www.fujita-kc.com/logo.webp',
     '@id': 'https://www.fujita-kc.com',
     url: 'https://www.fujita-kc.com',
-    telephone: '090-6794-4340',
+    telephone: '0120-77-8635',
+    email: 'fujita.kc@gmail.com',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '東裏館2-12-14',
-      addressLocality: '三条市',
+      postalCode: '959-1214',
       addressRegion: '新潟県',
-      postalCode: '955-0081',
+      addressLocality: '燕市',
+      streetAddress: '新生町102',
       addressCountry: 'JP',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 35.6186, // Approximate, should be verified or removed if not sure
-      longitude: 138.9221,
+      latitude: 37.689394,
+      longitude: 138.957448,
     },
+    areaServed: [
+      { '@type': 'City', name: '燕市' },
+      { '@type': 'City', name: '三条市' },
+      { '@type': 'City', name: '加茂市' },
+    ],
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: [
@@ -79,12 +87,9 @@ export default function Page() {
         'Saturday',
         'Sunday',
       ],
-      opens: '09:00',
-      closes: '22:00',
+      opens: '10:00',
+      closes: '21:00',
     },
-    sameAs: [
-      // Add social media links if available
-    ],
   };
 
   return (
