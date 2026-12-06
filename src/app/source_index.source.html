@@ -331,9 +331,32 @@
         }
 
         @media (max-width: 767px) {
+            .header-top {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 8px 0;
+                gap: 6px;
+            }
+
+            .header-meta {
+                display: none;
+            }
+
+            .logo img {
+                height: 28px;
+            }
+
+            .logo-text {
+                font-size: 0.96rem;
+            }
+
+            .header-tel {
+                font-size: 0.92rem;
+            }
+
             .header-nav-list {
                 justify-content: flex-start;
-                padding: 6px 4px;
+                padding: 5px 4px;
             }
         }
 
@@ -2962,7 +2985,7 @@
         }
         window.scrollTo(0, 0);
 
-        document.addEventListener('DOMContentLoaded', function () {
+        function initFkcPage() {
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     const href = this.getAttribute('href');
@@ -2972,7 +2995,7 @@
                         e.preventDefault();
                         const header = document.querySelector('.site-header');
                         const headerHeight = header ? header.getBoundingClientRect().height : 0;
-                        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+                        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
                         window.scrollTo({
                             top: Math.max(0, targetTop),
                             behavior: 'smooth'
@@ -3064,7 +3087,13 @@
                     });
                 });
             }
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initFkcPage);
+        } else {
+            initFkcPage();
+        }
     </script>
 
 </body>
