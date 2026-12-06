@@ -115,7 +115,13 @@
         section {
             padding: var(--section-padding) 0;
             background-color: var(--white);
-            scroll-margin-top: 84px;
+            scroll-margin-top: 165px;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                scroll-margin-top: 130px;
+            }
         }
 
         section.bg-soft {
@@ -2964,7 +2970,11 @@
                     const target = document.querySelector(href);
                     if (target) {
                         e.preventDefault();
-                        target.scrollIntoView({
+                        const header = document.querySelector('.site-header');
+                        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+                        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+                        window.scrollTo({
+                            top: Math.max(0, targetTop),
                             behavior: 'smooth'
                         });
                     }
