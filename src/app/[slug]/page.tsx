@@ -6,20 +6,25 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const { slug } = params;
   const cleanSlug = slug.endsWith('.html') ? slug.slice(0, -5) : slug;
   const filePath = path.join(process.cwd(), 'src', 'app', `${cleanSlug}.source.html`);
-  
+
   if (!fs.existsSync(filePath)) {
-    return { title: 'Page Not Found' };
+    return { title: 'ページが見つかりません | フジタ家庭教師センター' };
   }
-  
+
   const content = fs.readFileSync(filePath, 'utf-8');
   const titleMatch = content.match(/<title>([\s\S]*?)<\/title>/i);
-  const title = titleMatch ? titleMatch[1] : 'フジタ家庭教師センター';
-  
+  const rawTitle = titleMatch ? titleMatch[1].trim() : 'フジタ家庭教師センター';
+  const fullTitle = rawTitle.includes('フジタ家庭教師センター')
+    ? rawTitle
+    : `${rawTitle} | フジタ家庭教師センター`;
+
   const descMatch = content.match(/<meta name="description" content="([^"]*)"/i);
-  const description = descMatch ? descMatch[1] : '三条・燕・加茂エリア専門のプロ家庭教師。志望校合格と成績アップを全力サポート。';
+  const description = descMatch
+    ? descMatch[1]
+    : '燕市・三条市・加茂市専門のプロ家庭教師、フジタ家庭教師センターの案内ページです。';
 
   return {
-    title: `${title} | フジタ家庭教師センター`,
+    title: fullTitle,
     description,
     alternates: {
       canonical: `https://www.fujita-kc.com/${cleanSlug}`,
@@ -30,7 +35,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       apple: '/apple-touch-icon.png',
     },
     openGraph: {
-      title: `${title} | フジタ家庭教師センター`,
+      title: fullTitle,
       description,
       url: `https://www.fujita-kc.com/${cleanSlug}`,
       siteName: 'フジタ家庭教師センター',
@@ -46,7 +51,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | フジタ家庭教師センター`,
+      title: fullTitle,
       description,
       images: ['https://www.fujita-kc.com/ogp.webp'],
     },
@@ -56,7 +61,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export async function generateStaticParams() {
   const dir = path.join(process.cwd(), 'src', 'app');
   const files = fs.readdirSync(dir);
-  
+
   return files
     .filter(f => f.endsWith('.source.html') && f !== 'source_index.source.html')
     .map(f => ({
@@ -68,18 +73,92 @@ export default async function Page({ params }: { params: { slug: string } }) {
   const { slug } = params;
   const cleanSlug = slug.endsWith('.html') ? slug.slice(0, -5) : slug;
   const filePath = path.join(process.cwd(), 'src', 'app', `${cleanSlug}.source.html`);
-  
+
   if (!fs.existsSync(filePath)) {
     return <div>Page not found</div>;
   }
-  
-  const content = fs.readFileSync(filePath, 'utf-8');
 
-  // Extract body content
+  const content = fs.readFileSync(filePath, 'utf-8');
+  const titleMatch = content.match(/<title>([\s\S]*?)<\/title>/i);
+  const pageTitle = titleMatch ? titleMatch[1].trim() : cleanSlug;
+  const descMatch = content.match(/<meta name="description" content="([^"]*)"/i);
+  const description = descMatch ? descMatch[1] : '';
+
   const bodyMatch = content.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
   const bodyHtml = bodyMatch ? bodyMatch[1] : content;
 
+  const isColumnArticle = cleanSlug.startsWith('column_');
+  const breadcrumbItems = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'トップページ',
+      item: 'https://www.fujita-kc.com',
+    },
+    ...(isColumnArticle
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: '勉強法コラム一覧',
+            item: 'https://www.fujita-kc.com/column',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: pageTitle,
+            item: `https://www.fujita-kc.com/${cleanSlug}`,
+          },
+        ]
+      : [
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: pageTitle,
+            item: `https://www.fujita-kc.com/${cleanSlug}`,
+          },
+        ]),
+  ];
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      },
+      ...(isColumnArticle
+        ? [
+            {
+              '@type': 'Article',
+              headline: pageTitle,
+              description,
+              author: {
+                '@type': 'Organization',
+                name: 'フジタ家庭教師センター',
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: 'フジタ家庭教師センター',
+                logo: {
+                  '@type': 'ImageObject',
+                  url: 'https://www.fujita-kc.com/logo.webp',
+                },
+              },
+              mainEntityOfPage: `https://www.fujita-kc.com/${cleanSlug}`,
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
-    <main className="column-container" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="column-container" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+    </>
   );
 }

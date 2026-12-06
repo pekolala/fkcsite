@@ -4,268 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>勉強コラム | フジタ家庭教師センター</title>
-    <meta name="description" content="成績を上げるための具体的な勉強法や、プロ家庭教師が教える学習のコツ。三条・燕・加茂エリア専門のフジタ家庭教師センター。">
-
-    <!-- Google Fonts: Noto Sans JP -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
-        rel="stylesheet">
-
-    <style>
-        :root {
-            --primary-color: #F57C00;
-            --secondary-color: #0D47A1;
-            --bg-color: #F9FAFB;
-            --text-color: #333333;
-            --white: #FFFFFF;
-            --gray-light: #E0E0E0;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --radius: 8px;
-            --container-max: 900px;
-            --line-height: 1.8;
-            --section-padding: 50px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 16px;
-            line-height: var(--line-height);
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container {
-            width: 100%;
-            max-width: var(--container-max);
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        header {
-            background: var(--white);
-            padding: 20px 0;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: var(--secondary-color);
-            text-decoration: none;
-        }
-
-        .back-link {
-            font-size: 0.9rem;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        main {
-            padding: var(--section-padding) 0;
-        }
-
-        .column-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .column-header h1 {
-            font-size: 2rem;
-            color: var(--secondary-color);
-            margin-bottom: 16px;
-        }
-
-        .column-header p {
-            color: #666;
-        }
-
-        .column-item {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            margin-bottom: 60px;
-            border-left: 8px solid var(--primary-color);
-        }
-
-        .column-item h2 {
-            font-size: 1.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 24px;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 12px;
-        }
-
-        .column-item h3 {
-            font-size: 1.2rem;
-            color: var(--text-color);
-            margin: 30px 0 15px;
-            background: #fff8f5;
-            padding: 10px 15px;
-            border-radius: 4px;
-        }
-
-        .column-item p {
-            margin-bottom: 20px;
-        }
-
-        .column-item ul {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-
-        .column-item li {
-            margin-bottom: 10px;
-        }
-
-        .highlight {
-            color: var(--primary-color);
-            font-weight: 700;
-        }
-
-        footer {
-            background: #1a1a1a;
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .footer-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .footer-info {
-            font-size: 0.9rem;
-            color: #ccc;
-        }
-
-        .cta-box {
-            background: #fff5f2;
-            padding: 40px;
-            border-radius: 16px;
-            border: 2px dashed var(--primary-color);
-            text-align: center;
-            margin-top: 60px;
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background: var(--primary-color);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-weight: 900;
-            text-decoration: none;
-            margin-top: 20px;
-            box-shadow: 0 4px 15px rgba(245, 124, 0, 0.4);
-            transition: transform 0.3s ease;
-            animation: pulse-btn 2s infinite ease-in-out;
-        }
-
-        @keyframes pulse-btn {
-            0% {
-                box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.7);
-            }
-
-            70% {
-                box-shadow: 0 0 0 15px rgba(245, 124, 0, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(245, 124, 0, 0);
-            }
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-        }
-
-        @media (max-width: 768px) {
-            .column-item {
-                padding: 24px;
-            }
-
-            .column-header h1 {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
+    <title>勉強法コラム一覧</title>
+    <meta name="description" content="三条・燕・加茂エリアで家庭教師を続ける中で見えてきた、テストの点数を伸ばす勉強法やご家庭での声かけの工夫をまとめたコラム一覧です。">
 </head>
 
 <body>
-    <header>
-        <div class="container header-content">
-            <a href="index.html" class="logo">フジタ家庭教師センター</a>
-            <a href="index.html#study-method" class="back-link">← トップへ戻る</a>
+    <header class="column-page-header">
+        <div class="container">
+            <a href="/" class="logo" style="font-size: 1.15rem; font-weight: 900; color: var(--secondary-color);">フジタ家庭教師センター</a>
+            <a href="/#study-method" style="font-size: 0.9rem; color: var(--primary-color); font-weight: 700;">← トップへ戻る</a>
         </div>
     </header>
 
-    <main>
-        <div class="container">
-            <div class="column-header">
-                <h1>
-                    <span style="font-size: 2.5rem; vertical-align: middle; margin-right: 12px;">📘</span>勉強法コラム
-                </h1>
-                <p>三条・燕・加茂エリアのプロ家庭教師が<br>
-                    コッソリ教える、成績アップの秘訣㊙</p>
+    <main class="bg-notebook" style="padding: 40px 0 64px;">
+        <div class="container" style="max-width: 820px;">
+            <div style="text-align: center; margin-bottom: 36px;">
+                <p class="section-eyebrow">COLUMN</p>
+                <h1 style="font-size: 1.8rem; color: var(--secondary-color); margin-bottom: 10px;">勉強法コラム</h1>
+                <p style="color: var(--text-muted); font-size: 0.96rem;">
+                    燕・三条・加茂エリアで日々お子さまたちと向き合う中で気づいた、<br>
+                    家庭学習のコツや保護者様の声かけのヒントをまとめています。
+                </p>
             </div>
 
-            <a href="column_1.html" class="column-link" style="text-decoration: none; color: inherit; display: block;">
-                <article class="column-item">
-                    <h2>① テストで点数が伸びない本当の原因</h2>
-                    <p style="margin-bottom: 0; color: var(--primary-color); font-weight: 700;">詳しく読む →</p>
-                </article>
-            </a>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+                <a href="column_1.html" class="column-article" style="display: block; margin: 0; padding: 26px 28px;">
+                    <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--primary-color); background: var(--primary-soft); padding: 2px 10px; border-radius: 50px; margin-bottom: 8px;">コラム 01</span>
+                    <h2 style="margin: 0 0 8px; padding: 0; border: none; font-size: 1.25rem; color: var(--secondary-color);">勉強しているのにテストの点数が伸びない理由</h2>
+                    <p style="margin-bottom: 10px; color: var(--text-muted); font-size: 0.94rem;">「机には向かっているのに点が取れない…」そんなお子さまに多い3つの原因と、普段の勉強で少し変えてみるポイントをまとめました。</p>
+                    <span style="color: var(--primary-color); font-weight: 700; font-size: 0.92rem;">記事を読む →</span>
+                </a>
 
-            <a href="column_2.html" class="column-link" style="text-decoration: none; color: inherit; display: block;">
-                <article class="column-item">
-                    <h2>② 家庭教師で伸びる子の共通点</h2>
-                    <p style="margin-bottom: 0; color: var(--primary-color); font-weight: 700;">詳しく読む →</p>
-                </article>
-            </a>
+                <a href="column_2.html" class="column-article" style="display: block; margin: 0; padding: 26px 28px;">
+                    <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--primary-color); background: var(--primary-soft); padding: 2px 10px; border-radius: 50px; margin-bottom: 8px;">コラム 02</span>
+                    <h2 style="margin: 0 0 8px; padding: 0; border: none; font-size: 1.25rem; color: var(--secondary-color);">家庭教師で成績が伸びていく子の共通点</h2>
+                    <p style="margin-bottom: 10px; color: var(--text-muted); font-size: 0.94rem;">これまで多くの生徒を担当してきた中で見えてきた、少しずつ結果が出始める子の普段の習慣をご紹介します。</p>
+                    <span style="color: var(--primary-color); font-weight: 700; font-size: 0.92rem;">記事を読む →</span>
+                </a>
 
-            <a href="column_3.html" class="column-link" style="text-decoration: none; color: inherit; display: block;">
-                <article class="column-item">
-                    <h2>③ 親がやってはいけないNG行動</h2>
-                    <p style="margin-bottom: 0; color: var(--primary-color); font-weight: 700;">詳しく読む →</p>
-                </article>
-            </a>
-
-            <div class="cta-box">
-                <p style="font-size: 1.2rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 20px;">
-                    お子様に合った勉強法、一緒に見つけませんか？
-                </p>
-                <p>
-                    フジタ家庭教師センターでは、プロの視点でお子様の現状を分析。<br>
-                    最短で結果が出るオーダーメイドの学習計画をご提案します。
-                </p>
-                <a href="tel:0120778635" class="btn-primary">無料体験を予約する</a>
+                <a href="column_3.html" class="column-article" style="display: block; margin: 0; padding: 26px 28px;">
+                    <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--primary-color); background: var(--primary-soft); padding: 2px 10px; border-radius: 50px; margin-bottom: 8px;">コラム 03</span>
+                    <h2 style="margin: 0 0 8px; padding: 0; border: none; font-size: 1.25rem; color: var(--secondary-color);">良かれと思って逆効果になりやすい、ご家庭での声かけ</h2>
+                    <p style="margin-bottom: 10px; color: var(--text-muted); font-size: 0.94rem;">お子さまのやる気を引き出すために、親御さんが少し意識しておくと安心な距離感と声かけの工夫をお伝えします。</p>
+                    <span style="color: var(--primary-color); font-weight: 700; font-size: 0.92rem;">記事を読む →</span>
+                </a>
             </div>
 
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="index.html#study-method"
-                    style="color: #666; text-decoration: underline; font-size: 0.9rem;">戻る</a>
+            <div class="contact-phone-box" style="max-width: 100%; margin-top: 36px;">
+                <p style="font-size: 1.12rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 10px;">
+                    お子さまに合った進め方を、一緒に探してみませんか？
+                </p>
+                <p style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 18px;">
+                    営業スタッフの同行や当日のご契約はありません。まずは普段のノートやテストを見ながら、お気軽にご相談ください。
+                </p>
+                <a href="tel:0120778635" class="btn btn-primary">無料体験を予約する（0120-77-8635）</a>
             </div>
         </div>
     </main>
@@ -273,9 +65,8 @@
     <footer>
         <div class="container">
             <p class="footer-title">フジタ家庭教師センター</p>
-            <p class="footer-info">新潟県燕市新生町102<br>電話: 0120-77-8635</p>
-            <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">&copy; 2026 フジタ家庭教師センター All Rights Reserved.
-            </p>
+            <p>新潟県燕市新生町102 ／ 電話：0120-77-8635</p>
+            <p style="font-size: 0.78rem; margin-top: 14px; opacity: 0.75;">&copy; 2026 フジタ家庭教師センター All Rights Reserved.</p>
         </div>
     </footer>
 </body>
