@@ -18,23 +18,24 @@
            Design Tokens
            ========================================================================== */
         :root {
-            --primary-color: #E66A00;
-            --primary-hover: #CC5D00;
-            --primary-soft: #FFF6EE;
-            --secondary-color: #123B7A;
-            --secondary-hover: #0D2D5E;
-            --secondary-soft: #F1F5FA;
+            --primary-color: #E06800;
+            --primary-hover: #C45900;
+            --primary-soft: #FFF0DF;
+            --secondary-color: #163C73;
+            --secondary-hover: #0F2C56;
+            --secondary-soft: #F2F5FA;
             --accent-green: #2E7D32;
-            --accent-green-soft: #F1F8F2;
-            --bg-color: #F8F9FA;
-            --bg-warm: #FCFBF9;
-            --text-color: #2B2F36;
-            --text-muted: #5A6270;
+            --accent-green-soft: #EEF7EF;
+            --bg-base: #FFFDF8;
+            --bg-color: #FAF3E8;
+            --bg-warm: #FFF3E2;
+            --text-color: #2E2A26;
+            --text-muted: #5F5850;
             --white: #FFFFFF;
-            --border-color: #E4E8EE;
-            --gray-light: #E0E4EA;
-            --shadow: 0 4px 16px rgba(18, 59, 122, 0.06);
-            --shadow-hover: 0 10px 26px rgba(18, 59, 122, 0.11);
+            --border-color: #E8DDD0;
+            --gray-light: #E2D8CC;
+            --shadow: 0 4px 16px rgba(120, 74, 24, 0.07);
+            --shadow-hover: 0 10px 26px rgba(120, 74, 24, 0.12);
             --radius: 10px;
             --radius-lg: 16px;
             --container-max: 1080px;
@@ -60,7 +61,7 @@
             font-size: 16px;
             line-height: var(--line-height);
             color: var(--text-color);
-            background-color: var(--white);
+            background-color: var(--bg-base);
             -webkit-font-smoothing: antialiased;
             word-break: auto-phrase;
             overflow-wrap: break-word;
@@ -114,7 +115,7 @@
 
         section {
             padding: var(--section-padding) 0;
-            background-color: var(--white);
+            background-color: var(--bg-base);
             scroll-margin-top: 165px;
         }
 
@@ -222,13 +223,14 @@
            Header & Navigation
            ========================================================================== */
         .site-header {
-            background: rgba(255, 255, 255, 0.97);
+            background: rgba(255, 250, 242, 0.97);
             backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
             z-index: 100;
+            border-top: 3px solid var(--primary-color);
             border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 12px rgba(120, 74, 24, 0.06);
         }
 
         .header-top {
@@ -302,8 +304,8 @@
         }
 
         .header-nav {
-            border-top: 1px solid #F0F2F5;
-            background: var(--white);
+            border-top: 1px solid #EFE5D8;
+            background: #FFFDF9;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
@@ -395,10 +397,10 @@
         }
 
         .bg-notebook {
-            background-color: #FCFBF8;
+            background-color: #FBF4E9;
             background-image:
-                linear-gradient(to right, rgba(18, 59, 122, 0.045) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(18, 59, 122, 0.045) 1px, transparent 1px);
+                linear-gradient(to right, rgba(186, 122, 56, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(186, 122, 56, 0.07) 1px, transparent 1px);
             background-size: 24px 24px;
         }
 
@@ -568,11 +570,12 @@
            ========================================================================== */
         .hero {
             position: relative;
-            background-color: #F6F8FB;
+            background-color: #FFF4E4;
             background-image:
-                linear-gradient(to right, rgba(18, 59, 122, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(18, 59, 122, 0.04) 1px, transparent 1px);
-            background-size: 26px 26px;
+                linear-gradient(180deg, rgba(255, 240, 218, 0.85) 0%, rgba(255, 253, 248, 0.95) 100%),
+                linear-gradient(to right, rgba(186, 122, 56, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(186, 122, 56, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 26px 26px, 26px 26px;
             padding: 24px 0 48px;
             overflow: hidden;
         }
@@ -1901,8 +1904,9 @@
            ========================================================================== */
         footer {
             padding: 48px 0 104px;
-            background: #1B2432;
-            color: #C5CDD8;
+            background: #1D2A3F;
+            border-top: 4px solid var(--primary-color);
+            color: #D5D9E0;
             text-align: center;
             font-size: 0.85rem;
         }
